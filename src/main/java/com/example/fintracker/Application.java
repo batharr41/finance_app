@@ -10,6 +10,7 @@ public class Application extends javafx.application.Application {
     Stage stage;
     Scene mainScene;
     MainController mainController;
+    DB db;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -22,6 +23,8 @@ public class Application extends javafx.application.Application {
         stage.setScene(mainScene);
         stage.show();
         changeScene(SceneKind.DASHBOARD);
+        db = new DB();
+        db.connect();
     }
 
     public void changeScene(SceneKind sceneKind) {
@@ -32,8 +35,18 @@ public class Application extends javafx.application.Application {
             case VIEW -> "view.fxml";
         };
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource(name));
-            mainController.setCenterContent(fxmlLoader.load());
+            FXMLLoader loader = new FXMLLoader(Application.class.getResource(name));
+            mainController.setCenterContent(loader.load());
+            if (sceneKind == SceneKind.ADD) {
+                var cont = (AddController) loader.getController();
+                cont.setApp(this);
+            }
+            if (sceneKind == SceneKind.VIEW) {
+                var cont = (ViewController) loader.getController();
+                cont.setApp(this);
+                cont.loadInitialData();
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
 //            System.out.println("No scene file:" + name);

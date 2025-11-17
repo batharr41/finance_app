@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+
+<VBox prefHeight="536.0" prefWidth="690.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fintracker.ViewController">
+   <children>
+      <Label text="View Records">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <TableView fx:id="listTbl" prefHeight="488.0" prefWidth="663.0">
+        <columns>
+          <TableColumn fx:id="dateCol" prefWidth="127.0" text="Date" />
+          <TableColumn fx:id="categoryCol" prefWidth="146.0" text="Category" />
+            <TableColumn fx:id="infoCol" prefWidth="239.0" text="Description" />
+            <TableColumn fx:id="amountCol" prefWidth="132.0" text="Amount" />
+        </columns>
+      </TableView>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
