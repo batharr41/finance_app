@@ -22,9 +22,11 @@ public class Application extends javafx.application.Application {
         stage.setTitle("Personal Finance App");
         stage.setScene(mainScene);
         stage.show();
-        changeScene(SceneKind.DASHBOARD);
         db = new DB();
         db.connect();
+//        changeScene(SceneKind.DASHBOARD);
+          changeScene(SceneKind.IMPORT);
+
     }
 
     public void changeScene(SceneKind sceneKind) {
@@ -45,6 +47,15 @@ public class Application extends javafx.application.Application {
                 var cont = (ViewController) loader.getController();
                 cont.setApp(this);
                 cont.loadInitialData();
+            }
+            if (sceneKind == SceneKind.DASHBOARD) {
+                var cont = (DashboardController) loader.getController();
+                cont.setApp(this);
+                cont.loadInitialData();
+            }
+            if (sceneKind == SceneKind.IMPORT) {
+                var cont = (ImportController) loader.getController();
+                cont.setApp(this);
             }
 
         } catch (Exception e) {

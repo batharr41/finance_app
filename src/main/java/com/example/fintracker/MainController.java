@@ -28,6 +28,11 @@ public class MainController {
         app.changeScene(SceneKind.VIEW);
     }
 
+    @FXML
+    protected void onImportBtnClick() {
+        app.changeScene(SceneKind.IMPORT);
+    }
+
     public void setCenterContent(Parent newContent) {
         center.getChildren().clear();
         center.getChildren().add(newContent);

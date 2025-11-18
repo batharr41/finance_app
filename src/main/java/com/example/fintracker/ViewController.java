@@ -42,13 +42,6 @@ public class ViewController {
         for (var rec : app.db.getAllRecords()) {
             recordsList.add(rec);
         }
-        recordsList.add(new Record("2025-11-15", "Salary", "Monthly Paycheck", 3500.00));
-        recordsList.add(new Record("2025-11-16", "Groceries", "Weekly Food Run", -85.50));
-        recordsList.add(new Record("2025-11-16", "Utilities", "Electricity Bill", -45.00));
-    }
-
-    public void addRecordToTable(Record record) {
-        recordsList.add(record);
     }
 
 
