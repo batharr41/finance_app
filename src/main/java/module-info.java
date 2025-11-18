@@ -8,6 +8,8 @@ module com.example.fintracker {
     requires eu.hansolo.tilesfx;
     requires java.sql;
     requires javafx.base;
+    requires org.apache.commons.csv;
+    requires org.apache.pdfbox;
 
     opens com.example.fintracker to javafx.fxml;
     exports com.example.fintracker;
