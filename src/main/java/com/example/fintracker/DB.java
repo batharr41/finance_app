@@ -68,7 +68,7 @@ public class DB {
 
     public List<Record> getAllRecords() {
         List<Record> records = new ArrayList<>();
-        String sql = "SELECT date, category, info, amount FROM records ORDER BY date DESC";
+        String sql = "SELECT date, category, info, amount FROM records ORDER BY date(date) DESC";
         try (Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             // Loop through the result set and create Record objects

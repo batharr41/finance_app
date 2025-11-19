@@ -111,20 +111,21 @@ public class ImportController {
     }
 
     void readFile(File file) {
+        ReadCSV merger = new ReadCSV();
+        if (Utils.getFileExtension(file.getName()).equals("csv")) {
+            var headers = Arrays.stream(headersTxt.getText()
+                            .split(","))
+                    .map(s -> s.toLowerCase().trim())
+                    .toList();
+            tables = merger.readMixed(file, headers);
+            updateFields();
+        }
         if (Utils.getFileExtension(file.getName()).equals("pdf")) {
-            ReadCSV merger = new ReadCSV();
             TabulaExtractor extractor = new TabulaExtractor();
             List<File> filesToProcess = new ArrayList<>();
             filesToProcess.add(file);
             List<String> results = extractor.extractTables(filesToProcess);
             if (!results.isEmpty()) {
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    System.err.println("Sleep interrupted");
-                }
-                System.out.println("Res" + results);
-
                 var headers = Arrays.stream(headersTxt.getText()
                                 .split(","))
                         .map(s -> s.toLowerCase().trim())
@@ -133,6 +134,7 @@ public class ImportController {
                 updateFields();
             }
         }
+
     }
 
     void updateFields() {

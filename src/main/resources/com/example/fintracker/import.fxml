@@ -23,9 +23,6 @@
       </Label>
       <Label text="Enter words (separated by commas) found at the beginning of tables to extract" />
       <TextField fx:id="headersTxt" />
-      <Label layoutX="20.0" layoutY="82.0" text="Enter words (separated by commas) to filter rows on:" />
-      <TextField fx:id="ignoresTxt" layoutX="20.0" layoutY="105.0" />
-      <Label fx:id="detectedColsLbl" layoutX="20.0" layoutY="190.0" text="Detected columns:" />
       <HBox alignment="TOP_RIGHT" layoutX="20.0" layoutY="288.0">
          <children>
             <Button mnemonicParsing="false" onAction="#onLoadClicked" text="Load Data">
@@ -35,6 +32,9 @@
             </Button>
          </children>
       </HBox>
+      <Label fx:id="detectedColsLbl" text="Detected columns:" />
+      <Label layoutX="20.0" layoutY="82.0" text="Enter words (separated by commas) to filter rows on:" />
+      <TextField fx:id="ignoresTxt" layoutX="20.0" layoutY="105.0" />
       <Label text="Map columns to import data" />
       <HBox spacing="5.0">
          <children>

@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0" prefWidth="753.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fintracker.DashboardController">
+<VBox prefHeight="554.0" prefWidth="649.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fintracker.DashboardController">
    <children>
       <Label text="Dashboard">
          <font>
@@ -99,7 +99,7 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <TableView fx:id="listTbl" prefHeight="270.0" prefWidth="733.0">
+      <TableView fx:id="listTbl" VBox.vgrow="ALWAYS">
         <columns>
           <TableColumn fx:id="dateCol" prefWidth="187.0" text="Date" />
           <TableColumn fx:id="categoryCol" prefWidth="201.0" text="Category" />

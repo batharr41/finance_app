@@ -7,6 +7,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.util.StringConverter;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class AddController {
 
@@ -36,6 +40,21 @@ public class AddController {
         ObservableList<String> options = FXCollections.observableArrayList("Shopping", "Salary", "Utilities", "Entertainment");
         categoryCombo.setItems(options);
         categoryCombo.getSelectionModel().selectFirst();
+
+        String pattern = "yyyy-MM-dd";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        dateFld.setPromptText(pattern);
+        dateFld.setConverter(new StringConverter<LocalDate>() {
+            @Override
+            public String toString(LocalDate date) {
+                return date != null ? formatter.format(date) : "";
+            }
+            @Override
+            public LocalDate fromString(String text) {
+                if (text == null || text.trim().isEmpty()) return null;
+                return LocalDate.parse(text, formatter);
+            }
+        });
     }
 
     @FXML
