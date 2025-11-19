@@ -88,7 +88,7 @@ public class ReadCSV {
             if (row.isEmpty()) continue;
             var isHeader = false;
             for (var head : headers) {
-                if (head.equalsIgnoreCase(row.getFirst())) {
+                if (row.getFirst().toLowerCase().startsWith(head.toLowerCase())) {
                     isHeader = true;
                     break;
                 }

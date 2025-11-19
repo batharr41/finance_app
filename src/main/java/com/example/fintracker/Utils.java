@@ -1,5 +1,7 @@
 package com.example.fintracker;
 
+import javafx.scene.control.Alert;
+
 public class Utils {
     public static String getFileExtension(String filename) {
         if (filename == null || filename.isEmpty()) {
@@ -27,4 +29,13 @@ public class Utils {
             return def;
         }
     }
+
+    public static void showInfoAlert(String title, String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
 }

@@ -62,6 +62,10 @@ public class DB {
         }
     }
 
+    public void addRecord(Record record) {
+        addRecord(record.getDate(), record.getCategory(), record.getInfo(), record.getAmount());
+    }
+
     public List<Record> getAllRecords() {
         List<Record> records = new ArrayList<>();
         String sql = "SELECT date, category, info, amount FROM records ORDER BY date DESC";

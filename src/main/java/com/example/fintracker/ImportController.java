@@ -19,7 +19,7 @@ public class ImportController {
     @FXML
     TextField headersTxt;
     @FXML
-    TextField colsTxt;
+    TextField ignoresTxt;
     @FXML
     ComboBox<String> dateCombo;
     @FXML
@@ -69,6 +69,8 @@ public class ImportController {
             col.setPrefWidth(150);
             listTbl.getColumns().add(col);
         }
+        infoCol.setPrefWidth(250);
+        categoryCol.setPrefWidth(200);
         listTbl.setItems(recordsList);
 
         updateFields();
@@ -101,8 +103,11 @@ public class ImportController {
     }
 
     public void onViewClicked() {
-        if (file == null) return;
         viewData();
+    }
+
+    public void onSaveClicked() {
+        saveData();
     }
 
     void readFile(File file) {
@@ -133,7 +138,7 @@ public class ImportController {
     void updateFields() {
         var table = getTable();
         if (table == null) return;
-        detectedColsLbl.setText("Detected Columns: %s".formatted(table.header));
+        detectedColsLbl.setText("Detected Columns: %s".formatted(table.header.toString()));
         var combos = List.of(dateCombo, categoryCombo, infoCombo, amountCombo, depositCombo, withdrawCombo);
         for (var i = 0; i < combos.size(); i++) {
             var combo = combos.get(i);
@@ -162,7 +167,21 @@ public class ImportController {
         var amountIdx = getColIndex(amountCombo.getSelectionModel().getSelectedItem());
         var depositIdx = getColIndex(depositCombo.getSelectionModel().getSelectedItem());
         var withdrawIdx = getColIndex(withdrawCombo.getSelectionModel().getSelectedItem());
+        var ignores = Arrays.stream(ignoresTxt.getText().toLowerCase().split(",")).filter(s -> !s.trim().isEmpty()).toList();
         for (var row : table.rows) {
+            if (!ignores.isEmpty()) {
+                var skip = false;
+                var allRowData = row.toString().toLowerCase();
+                for (var ignore : ignores) {
+                    if (allRowData.contains(ignore)) {
+                        skip = true;
+                        break;
+                    }
+                }
+                if (skip) {
+                    continue;
+                }
+            }
             var date = dateIdx == -1 ? "" : row.get(dateIdx);
             var info = infoIdx == -1 ? "" : row.get(infoIdx);
             var category = categoryIdx == -1 ? "" : row.get(categoryIdx);
@@ -175,6 +194,13 @@ public class ImportController {
             var record = new Record(date, category, info, amount);
             recordsList.add(record);
         }
+    }
+
+    void saveData() {
+        for (var record : recordsList) {
+            app.db.addRecord(record);
+        }
+        Utils.showInfoAlert("Finance Tracker", "Save Successful", "Saved %d records!".formatted(recordsList.size()));
     }
 
     int getColIndex(String colName) {

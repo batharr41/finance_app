@@ -21,10 +21,10 @@
             <Font size="14.0" />
          </font>
       </Label>
-      <Label text="Add the 1st words for each table header(separated by commas)" />
+      <Label text="Enter words (separated by commas) found at the beginning of tables to extract" />
       <TextField fx:id="headersTxt" />
-      <Label layoutX="20.0" layoutY="82.0" text="Add list of columns to ignore(separated by commas)" />
-      <TextField fx:id="colsTxt" layoutX="20.0" layoutY="105.0" />
+      <Label layoutX="20.0" layoutY="82.0" text="Enter words (separated by commas) to filter rows on:" />
+      <TextField fx:id="ignoresTxt" layoutX="20.0" layoutY="105.0" />
       <Label fx:id="detectedColsLbl" layoutX="20.0" layoutY="190.0" text="Detected columns:" />
       <HBox alignment="TOP_RIGHT" layoutX="20.0" layoutY="288.0">
          <children>
@@ -80,7 +80,7 @@
             </VBox>
             <VBox layoutX="460.0" layoutY="10.0">
                <children>
-                  <Label text="Withdraw">
+                  <Label text="Withdrawn">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font>
@@ -90,7 +90,7 @@
             </VBox>
             <VBox layoutX="410.0" layoutY="10.0">
                <children>
-                  <Label text="Deposit">
+                  <Label text="Deposited">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font>
@@ -109,7 +109,16 @@
             </Button>
          </children>
       </HBox>
-      <TableView fx:id="listTbl" prefHeight="274.0" prefWidth="657.0" />
+      <TableView fx:id="listTbl" prefHeight="274.0" prefWidth="657.0" VBox.vgrow="ALWAYS" />
+      <HBox alignment="TOP_RIGHT" layoutX="20.0" layoutY="325.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onSaveClicked" text="Save Data">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
    </children>
    <padding>
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
