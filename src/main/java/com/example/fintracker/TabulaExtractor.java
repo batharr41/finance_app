@@ -91,19 +91,13 @@ public class TabulaExtractor {
 
     public static void main(String[] args) {
         TabulaExtractor extractor = new TabulaExtractor();
-
-// --- Mocking Input Files for Demonstration ---
         List<File> filesToProcess = new ArrayList<>();
-// Create dummy file objects (MUST point to actual PDF files for real use)
         filesToProcess.add(new File("./libs/2024.pdf"));
         filesToProcess.add(new File("./libs/2025.pdf"));
 
-// --- Run Extraction ---
         List<String> results = extractor.extractTables(filesToProcess);
         System.out.println("\n==================================");
-
         System.out.println("Extraction Complete. Total CSVs created: " + results.size());
-
         results.forEach(path -> System.out.println("- " + path));
 
     }

@@ -82,6 +82,7 @@ public class ReadCSV {
 
     public Map<String, Csv> detectTables(List<String> headers) {
         Map<String, Csv> tables = new HashMap<>();
+        var exactMatches = new ArrayList<>();
         var curName = "Table1";
         for (var row : rows) {
             if (row.isEmpty()) continue;
@@ -95,6 +96,7 @@ public class ReadCSV {
             if (isHeader) {
                 curName = "%s-%d".formatted(row.getFirst(), row.size());
 //                System.out.println("Found header" + row);
+                exactMatches.add(curName);
             }
             var skip = false;
             if (!tables.containsKey(curName)) {
@@ -112,6 +114,9 @@ public class ReadCSV {
         }
         for (var key : tables.keySet()) {
             var table = tables.get(key);
+            if (!exactMatches.contains(key)) {
+                tables.remove(key);
+            }
             System.out.println(table);
         }
         return tables;
