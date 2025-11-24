@@ -3,6 +3,7 @@ package com.example.fintracker;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -36,6 +37,7 @@ public class ViewController {
         infoCol.setCellValueFactory(new PropertyValueFactory<>("info"));
         amountCol.setCellValueFactory(new PropertyValueFactory<>("amount"));
         listTbl.setItems(recordsList);
+        listTbl.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     }
 
     public void loadInitialData() {
@@ -44,5 +46,20 @@ public class ViewController {
         }
     }
 
+    public void deleteSelected() {
+        var selected = listTbl.getSelectionModel().getSelectedItems();
+        if (selected == null) return;
+        if (!Utils.showConfirm("Delete %d Records?".formatted(selected.size()))) return;
+        for (var sel : selected) {
+            recordsList.remove(sel);
+            app.db.deleteRecord(sel);
+        }
+    }
+
+    public void deleteAll() {
+        if (!Utils.showConfirm("Delete All Records?")) return;
+        recordsList.clear();
+        app.db.deleteAll();
+    }
 
 }

@@ -193,7 +193,7 @@ public class ImportController {
             if (amountIdx == -1) {
                 amount = Utils.tryParseDouble(deposit) - Utils.tryParseDouble(withdraw);
             }
-            var record = new Record(date, category, info, amount);
+            var record = new Record(0, date, category, info, amount);
             recordsList.add(record);
         }
     }

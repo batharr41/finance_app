@@ -68,7 +68,7 @@ public class AddController {
         var amountStr = amountFld.getText().trim();
 
         if (dateStr.isEmpty() || categoryStr.isEmpty() || amountStr.isEmpty()) {
-            System.err.println("Date: %s, cat: %s, amount: %s ".formatted(dateStr,categoryStr,amountStr));
+            System.err.printf("Date: %s, cat: %s, amount: %s %n", dateStr,categoryStr,amountStr);
             infoLbl.setText("Date, Category, and Amount fields are required.");
             return;
         }

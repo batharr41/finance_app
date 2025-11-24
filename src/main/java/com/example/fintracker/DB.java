@@ -66,18 +66,37 @@ public class DB {
         addRecord(record.getDate(), record.getCategory(), record.getInfo(), record.getAmount());
     }
 
+    public void deleteRecord(Record record) {
+        try (Statement stmt = conn.createStatement()) {
+            // execute() is used for DDL commands
+            stmt.execute("DELETE FROM records WHERE id = %d".formatted(record.getId()));
+            System.out.printf("Deleted %s%n", record);
+        } catch (SQLException e) {
+            System.err.println("SQL execution error: " + e.getMessage());
+        }
+    }
+    public void deleteAll(){
+        try (Statement stmt = conn.createStatement()) {
+            // execute() is used for DDL commands
+            stmt.execute("DELETE FROM records");
+        } catch (SQLException e) {
+            System.err.println("SQL execution error: " + e.getMessage());
+        }
+    }
+
     public List<Record> getAllRecords() {
         List<Record> records = new ArrayList<>();
-        String sql = "SELECT date, category, info, amount FROM records ORDER BY date(date) DESC";
+        String sql = "SELECT id, date, category, info, amount FROM records ORDER BY date(date) DESC";
         try (Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             // Loop through the result set and create Record objects
             while (rs.next()) {
+                int id = rs.getInt("id");
                 String date = rs.getString("date");
                 String category = rs.getString("category");
                 String info = rs.getString("info");
                 double amount = rs.getDouble("amount");
-                records.add(new Record(date, category, info, amount));
+                records.add(new Record(id, date, category, info, amount));
             }
         } catch (SQLException e) {
             System.err.println("Error querying all records: " + e.getMessage());

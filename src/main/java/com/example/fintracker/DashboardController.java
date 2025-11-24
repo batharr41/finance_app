@@ -38,9 +38,7 @@ public class DashboardController {
     }
 
     public void loadInitialData() {
-        for (var rec : app.db.getAllRecords()) {
-            recordsList.add(rec);
-        }
+        recordsList.addAll(app.db.getAllRecords());
     }
 
 }

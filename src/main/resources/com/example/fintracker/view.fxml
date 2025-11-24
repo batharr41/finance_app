@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-
 <VBox prefHeight="536.0" prefWidth="690.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fintracker.ViewController">
    <children>
       <Label text="View Records">
@@ -13,7 +12,7 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <TableView fx:id="listTbl" prefHeight="488.0" prefWidth="663.0">
+      <TableView fx:id="listTbl" prefHeight="446.0" prefWidth="661.0" VBox.vgrow="ALWAYS">
         <columns>
           <TableColumn fx:id="dateCol" prefWidth="127.0" text="Date" />
           <TableColumn fx:id="categoryCol" prefWidth="146.0" text="Category" />
@@ -21,6 +20,12 @@
             <TableColumn fx:id="amountCol" prefWidth="132.0" text="Amount" />
         </columns>
       </TableView>
+      <HBox alignment="TOP_RIGHT" spacing="20.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#deleteSelected" style="-fx-background-color: red;" text="Delete Selected" />
+            <Button mnemonicParsing="false" onAction="#deleteAll" style="-fx-background-color: red;" text="Delete All" />
+         </children>
+      </HBox>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
